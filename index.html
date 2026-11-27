@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biiyond Office Sale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,800;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Biiyond's own voice: calm, editorial, confident; a studio selling its well-kept kit
+   IDEA: the biiyond.com page itself; ivory paper, deep forest ink, one green, an italic word in the headline
+   PICTURE: real photos of the units on deep-green gallery plates
+   COLOUR and TYPE: ivory #F2EFE4, ink #0D1A0E, brand green #005000, night #04140A, lime #A9E27C detail; Archivo 500 (tight) + Montserrat
+   LAYOUT: brand header, headline + offer, filter row, square cards on hairline rules, dark green footer */
+:root{color-scheme:light;--bg:#F2EFE4;--card:#EAE7DA;--ink:#0D1A0E;--mut:#4A564B;--line:#CFCDBF;--g:#005000;--night:#04140A;--lime:#A9E27C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+.logo{font:800 22px/1 Archivo,sans-serif;letter-spacing:.02em;color:var(--ink);text-decoration:none}
+.logo i{font-style:normal;color:var(--g)}
+.ghost{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);text-decoration:none;font-size:14px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;margin:0 0 18px}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+h1{font:500 clamp(36px,6vw,74px)/1.08 Archivo,sans-serif;letter-spacing:-.045em;margin:0;text-wrap:balance}
+h1 em{color:var(--g);font-style:italic}
+.lede{font-size:18px;margin:20px 0 0;max-width:46ch}
+.offer{border-top:1px solid var(--ink);padding-top:18px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;background:var(--g);color:var(--bg);text-decoration:none;font-weight:500;font-size:14px;white-space:nowrap}
+.cta svg{width:18px;height:18px}
+.num{font-size:14px;margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+.facts span{padding:16px 16px 0 0;font-size:13px;color:var(--mut)}
+.facts b{display:block;font:500 clamp(24px,3vw,34px)/1.1 Archivo,sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.filters button{min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,select:focus-visible,.track:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px}
+.grid.pcs{grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr))}
+.card{background:var(--card);display:flex;flex-direction:column}
+.gal{position:relative;background:var(--night)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/3}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:start;cursor:zoom-in}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.nav.p{left:0}.nav.n{right:0}
+.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.dots i{width:18px;height:2px;background:rgba(242,239,228,.35)}.dots i.on{background:var(--lime)}
+.tag{position:absolute;top:0;left:0;background:var(--lime);color:var(--night);font-weight:600;padding:6px 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
+.kind{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--g)}
+h2{font:500 26px/1.15 Archivo,sans-serif;letter-spacing:-.02em;margin:0}
+.price{font:500 30px/1.1 Archivo,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.price small{font:400 13px Montserrat,sans-serif;letter-spacing:0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;padding:4px 10px;border:1px solid var(--line);white-space:nowrap}
+.chip.ok{background:var(--g);border-color:var(--g);color:var(--bg)}
+ul.spec{margin:0;padding:0;list-style:none;display:grid;gap:0;font-size:14px}
+ul.spec li{display:grid;grid-template-columns:7.5em 1fr;gap:10px;border-top:1px solid var(--line);padding:7px 0}
+ul.spec span{color:var(--mut)}
+.note{font-size:13.5px;color:var(--mut);margin:0;border-left:2px solid var(--g);padding-left:10px}
+.set{border-top:1px solid var(--ink);padding-top:14px;display:grid;gap:10px}
+.set h3{margin:0;font:500 18px Archivo,sans-serif;letter-spacing:-.01em}
+.set label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+select{min-height:44px;font:inherit;font-size:16px;padding:0 10px;border:1px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink)}
+.total{display:flex;justify-content:space-between;align-items:baseline;font:500 22px Archivo,sans-serif;letter-spacing:-.02em;border-top:1px solid var(--line);padding-top:10px}
+.total span{font:400 13px Montserrat,sans-serif;color:var(--mut)}
+.order{margin-top:auto;width:100%}
+.sect{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);margin:44px 0 20px;padding-top:14px}
+.sect h2{font-size:clamp(28px,3.5vw,40px);letter-spacing:-.025em}
+.sect span{font-size:12px;font-weight:600;letter-spacing:.11em;text-transform:uppercase}
+footer{background:var(--night);color:var(--bg);font-size:14px}
+footer h2{font-size:clamp(28px,3.5vw,40px);letter-spacing:-.025em;margin-bottom:12px}
+footer h2 em{color:var(--lime);font-style:italic}
+footer p{max-width:70ch;color:#cfd3c4}
+footer .cta{background:var(--lime);color:var(--night)}
+.box{position:fixed;inset:0;background:rgba(4,20,10,.94);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+.box.on{display:flex}.box img{max-width:100%;max-height:100%;object-fit:contain}
+.box button{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;background:var(--bg);font-size:20px;cursor:pointer}
+@media(max-width:760px){.top{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.price{font-size:26px}.bar .ghost{display:none}}
+@media(prefers-reduced-motion:no-preference){.track{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="bar"><a class="logo" href="https://biiyond.com">BIIY<i>O</i>ND</a><a class="ghost" id="waBar" href="#">Contact</a></div>
+<header class="band"><div class="wrap">
+ <p class="eyebrow">Office sale · Kathmandu</p>
+ <div class="top">
+  <div>
+   <h1>Good kit, <em>ready</em> for its next desk.</h1>
+   <p class="lede">Company-used PCs, monitors and UPS, looked after by our team. Buy a full set (PC + monitor + UPS) or just the part you need.</p>
+  </div>
+  <div class="offer">
+   <a class="cta" id="waTop" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4Z"/></svg>Ask on WhatsApp</a>
+   <div class="num">WhatsApp: 98608 48134</div>
+  </div>
+ </div>
+ <div class="facts" id="facts"></div>
+</div></header>
+
+<main class="band"><div class="wrap">
+ <div class="filters" role="group" aria-label="Show">
+  <button data-f="all" aria-pressed="true">All</button>
+  <button data-f="pc" aria-pressed="false">PCs</button>
+  <button data-f="mon" aria-pressed="false">Monitors</button>
+  <button data-f="ups" aria-pressed="false">UPS</button>
+ </div>
+ <section data-s="pc"><div class="sect"><h2>PCs</h2><span>Fixed price</span></div><div class="grid pcs" id="pcs"></div></section>
+ <section data-s="mon"><div class="sect"><h2>Monitors</h2><span>Negotiable</span></div><div class="grid" id="mons"></div></section>
+ <section data-s="ups"><div class="sect"><h2>UPS</h2><span>Fixed price</span></div><div class="grid" id="upss"></div></section>
+</div></main>
+
+<footer class="band"><div class="wrap">
+ <h2>Come see it <em>in person.</em></h2>
+ <p>Prices in Nepali rupees (NPR). PC and UPS prices are fixed; monitor prices are negotiable. Each listing shows photos of one unit from that group. Other units are the same model, and condition notes are given where a unit differs. Viewing and pickup in Kathmandu.</p>
+ <p><a class="cta" id="waFoot" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4Z"/></svg>WhatsApp 98608 48134</a></p>
+ <p>Biiyond Production Pvt. Ltd. · Kathmandu, Nepal</p>
+</div></footer>
+
+<div class="box" id="box" role="dialog" aria-label="Photo"><button id="boxX" aria-label="Close">✕</button><img id="boxImg" alt=""></div>
+
+<script>
+{
+const WA='9779860848134';
+const fmt=n=>'NPR '+n.toLocaleString('en-IN');
+const pcs=[
+ {id:'pcA',kind:'Desktop PC',name:'Intel i7-13700K + RTX 4070 Super',price:270000,qty:4,cond:'Excellent',used:'Bought Mar 2025 · ~1 yr 8 mo used',
+  spec:[['CPU','Intel Core i7-13700K (16 cores / 24 threads)'],['Graphics','NVIDIA RTX 4070 Super 12GB'],['Memory','32GB DDR5 6000MHz (2×16GB)'],['Storage','1TB NVMe Gen4 SSD'],['Motherboard','MSI PRO Z690-A WiFi DDR5'],['Cooler','Deepcool AK620 Digital'],['Power','Deepcool 750W 80+ Gold, full modular'],['Case','Deepcool Macube 310 (white)']],
+  ups:'u2000',note:''},
+ {id:'pcB',kind:'Desktop PC',name:'Intel i7-13700K + RTX 5060 Ti 16GB',price:325000,qty:4,cond:'Excellent',used:'Bought Feb 2026 · ~10 months used',
+  spec:[['CPU','Intel Core i7-13700K (16 cores / 24 threads)'],['Graphics','NVIDIA RTX 5060 Ti 16GB'],['Memory','32GB DDR5 6000MHz Acer Predator (2×16GB)'],['Storage','1TB NVMe Gen4 SSD'],['Motherboard','NZXT N7 Z790 WiFi (white)'],['Cooler','Deepcool AK500 (white)'],['Power','750W 80+ Bronze, semi-modular'],['Case','NZXT H7 Flow (white)']],
+  ups:'u1200',note:'One of the 4 units has a small dent on the side of the case. It works perfectly.'}
+];
+const mons=[
+ {id:'koorui',name:'Koorui 34″ Ultrawide Curved',price:50000,qty:1,used:'Age on request'},
+ {id:'bigbyte',name:'Bigbyte 27″ 2K (2560×1440) 165Hz',price:30000,qty:6,used:'Some from Aug 2024'},
+ {id:'msi',name:'MSI G255PF E2 Gaming Monitor',price:25000,qty:1,used:'Age on request'},
+ {id:'dell27',name:'Dell 27″ Full HD',price:23850,qty:3,used:'Bought Feb 2026 · ~10 months used'},
+ {id:'xiaomi',name:'Xiaomi 27″ Full HD 100Hz',price:18000,qty:4,used:'~1 yr 8 mo used'},
+ {id:'dahua',name:'Dahua LM22 Full HD',price:11500,qty:1,used:'Age on request'},
+ {id:'dellE',name:'Dell E2313H 23″',price:8000,qty:1,used:'Age on request'}
+];
+const upss=[
+ {id:'ups2000',key:'u2000',name:'Prolink 2000VA UPS',price:15000,qty:4,used:'~1.5–2.5 years used'},
+ {id:'ups1200',key:'u1200',name:'Prolink 1200VA UPS',price:7500,qty:13,used:'10 months – 3 years used'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const gal=(id,label,tag)=>`<div class="gal">${tag?`<span class="tag">${esc(tag)}</span>`:''}<div class="track" tabindex="0" aria-label="${esc(label)} photos">${[1,2,3].map(i=>`<img src="${id}-${i}.jpg" alt="${esc(label)} photo ${i}" loading="lazy">`).join('')}</div><button class="nav p" aria-label="Previous photo">‹</button><button class="nav n" aria-label="Next photo">›</button><div class="dots">${[0,1,2].map(i=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div>`;
+const chips=(q,c,u)=>`<div class="chips"><span class="chip ok">${q} available</span>${c?`<span class="chip">${esc(c)}</span>`:''}<span class="chip">${esc(u)}</span></div>`;
+const monOpts=mons.map((m,i)=>`<option value="${i}">${esc(m.name)}: ${fmt(m.price)}</option>`).join('');
+const upsOpts=upss.map((u,i)=>`<option value="${i}">${esc(u.name)}: ${fmt(u.price)}</option>`).join('');
+document.getElementById('pcs').innerHTML=pcs.map((p,k)=>`<article class="card" data-pc="${k}">${gal(p.id,p.name,'PC')}<div class="body">
+ <div class="kind">${esc(p.kind)}</div><h2>${esc(p.name)}</h2><div class="price">${fmt(p.price)} <small>PC only</small></div>
+ ${chips(p.qty,p.cond,p.used)}
+ <ul class="spec">${p.spec.map(s=>`<li><span>${esc(s[0])}</span>${esc(s[1])}</li>`).join('')}</ul>
+ ${p.note?`<p class="note">${esc(p.note)}</p>`:''}
+ <div class="set"><h3>Build your set</h3>
+  <label>Monitor<select class="sm"><option value="">No monitor</option>${monOpts}</select></label>
+  <label>UPS<select class="su"><option value="">No UPS</option>${upsOpts}</select></label>
+  <div class="total"><span>Total</span><b class="tot">${fmt(p.price)}</b></div>
+ </div>
+ <a class="cta order" target="_blank" rel="noopener" href="#">Order on WhatsApp</a>
+</div></article>`).join('');
+const simple=(arr,el,kind)=>{document.getElementById(el).innerHTML=arr.map(m=>`<article class="card">${gal(m.id,m.name,'')}<div class="body">
+ <div class="kind">${kind}</div><h2>${esc(m.name)}</h2><div class="price">${fmt(m.price)}${kind=='Monitor'?' <small>negotiable</small>':''}</div>
+ ${chips(m.qty,'',m.used)}
+ <a class="cta order" target="_blank" rel="noopener" href="${wa('Hi, I am interested in the '+m.name+' ('+fmt(m.price)+') from the Biiyond office sale. Is it available?')}">Ask on WhatsApp</a>
+</div></article>`).join('')};
+simple(mons,'mons','Monitor');simple(upss,'upss','UPS');
+document.getElementById('waTop').href=wa('Hi, I saw the Biiyond office sale (PCs, monitors & UPS). I would like to know more.');
+['waTop','waBar','waFoot'].forEach(i=>{const e=document.getElementById(i);e.href=document.getElementById('waTop').href;e.target='_blank';e.rel='noopener'});
+const tot=pcs.reduce((a,p)=>a+p.qty,0),tm=mons.reduce((a,m)=>a+m.qty,0),tu=upss.reduce((a,u)=>a+u.qty,0);
+document.getElementById('facts').innerHTML=`<span><b>${tot}</b>PCs</span><span><b>${tm}</b>Monitors</span><span><b>${tu}</b>UPS units</span><span><b>${fmt(Math.min(...pcs.map(p=>p.price)))}</b>PCs from</span>`;
+const upd=card=>{const p=pcs[+card.dataset.pc],mi=card.querySelector('.sm').value,ui=card.querySelector('.su').value;let t=p.price,parts=[p.name+' PC ('+fmt(p.price)+')'];
+ if(mi!==''){const m=mons[+mi];t+=m.price;parts.push(m.name+' ('+fmt(m.price)+')')}
+ if(ui!==''){const u=upss[+ui];t+=u.price;parts.push(u.name+' ('+fmt(u.price)+')')}
+ card.querySelector('.tot').textContent=fmt(t);
+ card.querySelector('.order').href=wa('Hi, I would like to order from the Biiyond office sale:\n- '+parts.join('\n- ')+'\nTotal: '+fmt(t)+'\nIs it available?')};
+document.querySelectorAll('[data-pc]').forEach(c=>{c.querySelectorAll('select').forEach(s=>s.addEventListener('change',()=>upd(c)));upd(c)});
+document.querySelectorAll('.gal').forEach(g=>{const t=g.querySelector('.track'),d=[...g.querySelectorAll('.dots i')];const go=s=>t.scrollBy({left:s*t.clientWidth});
+ g.querySelector('.p').addEventListener('click',()=>go(-1));g.querySelector('.n').addEventListener('click',()=>go(1));
+ t.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')go(-1);if(e.key=='ArrowRight')go(1)});
+ t.addEventListener('scroll',()=>{const i=Math.round(t.scrollLeft/Math.max(1,t.clientWidth));d.forEach((x,j)=>x.classList.toggle('on',j==i))},{passive:true});
+ t.querySelectorAll('img').forEach(im=>im.addEventListener('click',()=>{const b=document.getElementById('box');document.getElementById('boxImg').src=im.src;document.getElementById('boxImg').alt=im.alt;b.classList.add('on')}))});
+const box=document.getElementById('box');const close=()=>box.classList.remove('on');
+document.getElementById('boxX').addEventListener('click',close);box.addEventListener('click',e=>{if(e.target==box)close()});document.addEventListener('keydown',e=>{if(e.key=='Escape')close()});
+const fb=[...document.querySelectorAll('.filters button')];
+fb.forEach(b=>b.addEventListener('click',()=>{fb.forEach(x=>x.setAttribute('aria-pressed',String(x==b)));const f=b.dataset.f;document.querySelectorAll('[data-s]').forEach(s=>s.hidden=!(f=='all'||s.dataset.s==f))}));
+}
+</script>
+</body>
+</html>
