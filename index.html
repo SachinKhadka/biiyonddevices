@@ -49,6 +49,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,.track:focus-visible{o
 .nav.p{left:0}.nav.n{right:0}
 .dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px}
 .dots i{width:18px;height:2px;background:rgba(242,239,228,.35)}.dots i.on{background:var(--lime)}
+.cap{position:absolute;bottom:10px;left:10px;background:rgba(4,20,10,.85);color:var(--bg);font:500 12.5px ui-monospace,Menlo,Consolas,monospace;padding:4px 9px}
 .tag{position:absolute;top:0;left:0;background:var(--lime);color:var(--night);font-weight:600;padding:6px 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
 .kind{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--g)}
@@ -93,7 +94,7 @@ footer .cta{background:var(--lime);color:var(--night)}
  <div class="top">
   <div>
    <h1>Good kit, <em>ready</em> for its next desk.</h1>
-   <p class="lede">Company-used PCs, monitors, UPS, chairs, furniture and appliances, looked after by our team. Every unit has its own tracking ID, so you can ask about the exact piece you want.</p>
+   <p class="lede">Company-used PCs, monitors, UPS, chairs, furniture and appliances, looked after by our team. Every unit carries its own label (e.g. CO_0006), so you can ask about the exact piece you want.</p>
   </div>
   <div class="offer">
    <a class="cta" id="waTop" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4Z"/></svg>Ask on WhatsApp</a>
@@ -110,7 +111,7 @@ footer .cta{background:var(--lime);color:var(--night)}
 
 <footer class="band"><div class="wrap">
  <h2>Come see it <em>in person.</em></h2>
- <p>Prices in Nepali rupees (NPR). PC and UPS prices are fixed; monitor prices are negotiable; chairs are NPR 4,000–5,500 depending on model and condition. Items marked "Ask for price" are priced on request. Each listing shows photos of one or more units from that group, and lists the tracking ID of every unit, so you can ask about a specific one. Viewing and pickup in Kathmandu.</p>
+ <p>Prices in Nepali rupees (NPR). PC and UPS prices are fixed; monitor prices are negotiable; chairs are NPR 4,000–5,500 depending on model and condition. Items marked "Ask for price" are priced on request. Each listing shows photos of one or more units from that group, and lists the label of every unit, so you can ask about a specific one. Where a photo shows a specific unit, its label is printed on the photo. Viewing and pickup in Kathmandu.</p>
  <p><a class="cta" id="waFoot" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4Z"/></svg>WhatsApp 98608 48134</a></p>
  <p>Biiyond Production Pvt. Ltd. · Kathmandu, Nepal</p>
 </div></footer>
@@ -122,6 +123,7 @@ footer .cta{background:var(--lime);color:var(--night)}
 const WA='9779860848134';
 const fmt=n=>'NPR '+n.toLocaleString('en-IN');
 const R=(p,a,b)=>{const o=[];for(let i=a;i<=b;i++)o.push(p+String(i).padStart(4,'0'));return o};
+const FP=ids=>ids.flatMap(id=>[1,2,3].map(k=>['f-'+id+'-'+k+'.jpg',id])),KP=ids=>ids.map(id=>['k-'+id+'.jpg',id]);
 const OLD='Bought Aug 2024 · ~2 yr 3 mo used',OLD23='Bought ~2023 · ~3 years used';
 const SECS=[
  ['pc','PCs','Fixed price'],['mon','Monitors','Negotiable'],['ups','UPS','Fixed price'],['chair','Chairs','NPR 4,000–5,500'],
@@ -132,17 +134,17 @@ const items=[
  {s:'pc',img:'pcB',kind:'Desktop PC',name:'Intel i7-13700K + RTX 5060 Ti 16GB',price:325000,ids:['CO_0007','CO_0010','CO_0013','CO_0019'],cond:'Excellent',used:'Bought Feb 2026 · ~10 months used',
   spec:[['CPU','Intel Core i7-13700K (16 cores / 24 threads)'],['Graphics','NVIDIA RTX 5060 Ti 16GB'],['Memory','32GB DDR5 6000MHz Acer Predator (2×16GB)'],['Storage','1TB NVMe Gen4 SSD'],['Motherboard','NZXT N7 Z790 WiFi (white)'],['Cooler','Deepcool AK500 (white)'],['Power','750W 80+ Bronze, semi-modular'],['Case','NZXT H7 Flow (white)']],
   note:'CO_0019 has a small dent on the side of the case. It works perfectly.'},
- {s:'pc',img:'pc12c',kind:'Desktop PC',name:'Intel i7-12700K + RTX 4070 Super · 2TB',price:186000,ids:['CO_0009'],cond:'Very good',used:OLD,
+ {s:'pc',img:'pc12c',lab:['CO_0009', 'CO_0009', 'CO_0009'],kind:'Desktop PC',name:'Intel i7-12700K + RTX 4070 Super · 2TB',price:186000,ids:['CO_0009'],cond:'Very good',used:OLD,
   spec:[['CPU','Intel Core i7-12700K (12 cores / 20 threads)'],['Graphics','Gigabyte RTX 4070 Super 12GB'],['Memory','32GB DDR5 4000MT/s (2×16GB)'],['Storage','2TB NVMe (1TB Micron Gen4 + 1TB XOC SP900)'],['Motherboard','ASUS PRIME Z790-V WiFi'],['Cooler','Deepcool AK500'],['Power','NZXT C750W'],['Case','Deepcool Matrexx 50'],['OS','Windows 11 Pro']]},
- {s:'pc',img:'pc12a',kind:'Desktop PC',name:'Intel i7-12700K + RTX 4070 Super · 32GB',price:171000,ids:['CO_0001','CO_0005'],cond:'Very good',used:OLD,
+ {s:'pc',img:'pc12a',lab:['CO_0001', 'CO_0001', 'CO_0001'],kind:'Desktop PC',name:'Intel i7-12700K + RTX 4070 Super · 32GB',price:171000,ids:['CO_0001','CO_0005'],cond:'Very good',used:OLD,
   spec:[['CPU','Intel Core i7-12700K (12 cores / 20 threads)'],['Graphics','Gigabyte RTX 4070 Super 12GB'],['Memory','32GB DDR5 4800MHz (2×16GB)'],['Storage','1TB Micron NVMe Gen4 SSD'],['Motherboard','ASUS PRIME Z790-V WiFi'],['Cooler','Deepcool AK500'],['Power','NZXT C750W'],['Case','Deepcool Matrexx 50'],['OS','Windows 11 Pro']]},
- {s:'pc',img:'pc12b',kind:'Desktop PC',name:'Intel i7-12700K + RTX 4070 Super · 16GB',price:171000,ids:['CO_0003'],cond:'Very good',used:OLD,
+ {s:'pc',img:'pc12b',lab:['CO_0003', 'CO_0003', 'CO_0003'],kind:'Desktop PC',name:'Intel i7-12700K + RTX 4070 Super · 16GB',price:171000,ids:['CO_0003'],cond:'Very good',used:OLD,
   spec:[['CPU','Intel Core i7-12700K (12 cores / 20 threads)'],['Graphics','Gigabyte RTX 4070 Super 12GB'],['Memory','16GB DDR5 4800MHz (1×16GB, 3 slots free)'],['Storage','1TB Micron NVMe Gen4 SSD'],['Motherboard','ASUS PRIME Z790-V WiFi'],['Cooler','Deepcool AK500'],['Power','NZXT C750W'],['Case','Deepcool Matrexx 50'],['OS','Windows 11 Pro']]},
- {s:'pc',img:'pc14',kind:'Desktop PC',name:'Intel i7-13700K + RTX 4060',price:160000,ids:['CO_0014'],cond:'Very good',used:OLD23,
+ {s:'pc',img:'pc14',lab:['CO_0014', 'CO_0014', 'CO_0014'],kind:'Desktop PC',name:'Intel i7-13700K + RTX 4060',price:160000,ids:['CO_0014'],cond:'Very good',used:OLD23,
   spec:[['CPU','Intel Core i7-13700K (16 cores / 24 threads)'],['Graphics','NVIDIA RTX 4060 8GB'],['Memory','32GB DDR5 4800MHz (2×16GB)'],['Storage','512GB OCPC NVMe SSD'],['Motherboard','MSI PRO Z690-A WiFi'],['OS','Windows 11 Pro']]},
- {s:'pc',img:'pc11',kind:'Desktop PC',name:'Intel i9-11900K + RTX 3080',price:145000,ids:['CO_0012'],cond:'Very good',used:OLD23,
+ {s:'pc',img:'pc11',lab:['CO_0012', 'CO_0012', 'CO_0012'],kind:'Desktop PC',name:'Intel i9-11900K + RTX 3080',price:145000,ids:['CO_0012'],cond:'Very good',used:OLD23,
   spec:[['CPU','Intel Core i9-11900K (8 cores / 16 threads)'],['Graphics','NVIDIA RTX 3080 10GB'],['Memory','32GB DDR4 2667MT/s (2×16GB)'],['Storage','1TB OCPC NVMe SSD with heatsink'],['Motherboard','MSI MEG Z590 UNIFY'],['OS','Windows 11 Pro']]},
- {s:'pc',img:'pc17',kind:'Desktop PC',name:'Intel i7-12700K office PC (no graphics card)',price:80000,ids:['CO_0017'],cond:'Very good',used:OLD23,
+ {s:'pc',img:'pc17',lab:['CO_0017', 'CO_0017', 'CO_0017'],kind:'Desktop PC',name:'Intel i7-12700K office PC (no graphics card)',price:80000,ids:['CO_0017'],cond:'Very good',used:OLD23,
   spec:[['CPU','Intel Core i7-12700K (12 cores / 20 threads)'],['Graphics','Intel UHD 770 (built-in)'],['Memory','16GB'],['Storage','On request'],['Motherboard','MSI PRO Z690-A WiFi'],['OS','Windows 11 Pro']]},
  {s:'mon',img:'koorui',name:'Koorui 34″ Ultrawide Curved',price:50000,ids:['MO_0008'],used:'Age on request'},
  {s:'mon',img:'bigbyte',name:'Bigbyte 27″ 2K (2560×1440) 165Hz',price:30000,ids:['MO_0007','MO_0009','MO_0010','MO_0011','MO_0012','MO_0014'],used:'Some from Aug 2024'},
@@ -151,49 +153,69 @@ const items=[
  {s:'mon',img:'xiaomi',name:'Xiaomi 27″ Full HD 100Hz',price:18000,ids:['MO_0001','MO_0003','MO_0015','OT_0054'],used:'~1 yr 8 mo used'},
  {s:'mon',img:'dahua',name:'Dahua LM22 Full HD',price:11500,ids:['OT_0048'],used:'Age on request'},
  {s:'mon',img:'dellE',name:'Dell E2313H 23″',price:8000,ids:['MO_0020'],used:'Age on request'},
- {s:'mon',img:'huawei',name:'Huawei monitor',price:null,ids:['MO_0004','MO_0018'],used:'Age on request'},
- {s:'mon',img:'msicurve',name:'MSI curved monitor',price:null,ids:['OT_0056'],used:'Age on request'},
- {s:'mon',img:'zillion',name:'Zillion monitor',price:null,ids:['OT_0055'],cond:'Good',used:'Age on request'},
+ {s:'mon',img:'huawei',lab:['MO_0004', 'MO_0004', 'MO_0004'],name:'Huawei monitor',price:null,ids:['MO_0004','MO_0018'],used:'Age on request'},
+ {s:'mon',img:'msicurve',lab:['OT_0056', 'OT_0056', 'OT_0056'],name:'MSI curved monitor',price:null,ids:['OT_0056'],used:'Age on request'},
+ {s:'mon',img:'zillion',lab:['OT_0055', 'OT_0055', 'OT_0055'],name:'Zillion monitor',price:null,ids:['OT_0055'],cond:'Good',used:'Age on request'},
  {s:'ups',img:'ups2000',key:'u2000',name:'Prolink 2000VA UPS',price:15000,ids:['UPS_0006','UPS_0008','UPS_0011','UPS_0016'],used:'~1.5–2.5 years used'},
  {s:'ups',img:'ups1200',key:'u1200',name:'Prolink 1200VA UPS',price:7500,ids:[...R('UPS_',1,5),'UPS_0007','UPS_0009','UPS_0010','UPS_0012','UPS_0013','UPS_0014','UPS_0017','UPS_0020'],used:'10 months – 3 years used'},
- {s:'chair',img:'chMesh',name:'Ergonomic mesh chair with headrest',range:true,ids:['CH_0001','CH_0003','CH_0005','CH_0013'],cond:'Fair – Very good'},
- {s:'chair',img:'chDual',name:'Dual-back ergonomic chair',range:true,ids:['CH_0006','CH_0008'],cond:'Good'},
- {s:'chair',img:'chBrown',name:'Brown leatherette office chair',range:true,ids:['CH_0002','CH_0017','CH_0022','HP_0013'],cond:'Fair – Very good'},
- {s:'chair',img:'chBlackMesh',name:'Black mesh mid-back chair',range:true,ids:['CH_0021','CH_0027','HP_0007',...R('HP_',8,12)],cond:'Fair – Very good'},
- {s:'chair',img:'chVisitor',name:'Black cushioned chair with arms',range:true,ids:['CH_0012','CH_0018',...R('CH_',23,24),...R('CH_',28,37),'CH_0039','CH_0040','CH_0041','CH_0043','CH_0044','CH_0045'],cond:'Very good'},
+ {s:'chair',img:'chMesh',lab:['CH_0001', 'CH_0003', 'CH_0013'],name:'Ergonomic mesh chair with headrest',range:true,ids:['CH_0001','CH_0003','CH_0005','CH_0013'],cond:'Fair – Very good'},
+ {s:'chair',img:'chDual',lab:['CH_0008', 'CH_0008', 'CH_0006'],name:'Dual-back ergonomic chair',range:true,ids:['CH_0006','CH_0008'],cond:'Good'},
+ {s:'chair',img:'chBrown',lab:['CH_0017', 'CH_0002', 'CH_0022'],name:'Brown leatherette office chair',range:true,ids:['CH_0002','CH_0017','CH_0022','HP_0013'],cond:'Fair – Very good'},
+ {s:'chair',img:'chBlackMesh',lab:['CH_0021', 'CH_0027', 'HP_0008–0012'],name:'Black mesh mid-back chair',range:true,ids:['CH_0021','CH_0027','HP_0007',...R('HP_',8,12)],cond:'Fair – Very good'},
+ {s:'chair',img:'chVisitor',lab:['CH_0035/36/41', 'CH_0035/36/41', 'CH_0012–0045 group'],name:'Black cushioned chair with arms',range:true,ids:['CH_0012','CH_0018',...R('CH_',23,24),...R('CH_',28,37),'CH_0039','CH_0040','CH_0041','CH_0043','CH_0044','CH_0045'],cond:'Very good'},
  {s:'chair',img:'chMgrBlack',name:'Black leather managerial chair',price:null,ids:['CH_0004'],cond:'Very good'},
  {s:'chair',img:'chMgrWhite',name:'White leather managerial chair',price:null,ids:['CH_0011'],cond:'Very good'},
- {s:'acc',img:'kb',name:'Office keyboards (assorted)',price:null,ids:[...R('KEY_',1,18),'KEY_0021'],cond:'Very good'},
- {s:'acc',img:'mouse',name:'Mice (assorted)',price:null,ids:['MOU_0001',...R('MOU_',3,15),'MOU_0019','MOU_0030'],cond:'Good – Very good'},
- {s:'acc',img:'head',name:'Headphones (assorted)',price:null,ids:[...R('HE_',1,11),'HE_0013','HE_0014','HE_0016','HE_0017'],cond:'Good – Very good'},
- {s:'furn',img:'desk',name:'Office desks',price:null,ids:['OT_0001','OT_0007','OT_0008','OT_0013','OT_0014','OT_0015','OT_0018','OT_0021','OT_0031','OT_0032','OT_0033','OT_0035','OT_0042','HP_0006'],cond:'Good – Very good'},
- {s:'furn',img:'table',name:'Table',price:null,ids:['OT_0016'],cond:'Very good'},
- {s:'furn',img:'drawer',name:'Drawer units',price:null,ids:['OT_0002','OT_0003'],cond:'Very good'},
- {s:'furn',img:'sofa',name:'Sofas',price:null,ids:['OT_0005','OT_0034'],cond:'Good – Very good'},
- {s:'furn',img:'stool',name:'Stool',price:null,ids:['OT_0004'],cond:'Very good'},
- {s:'furn',img:'whiteboard',name:'Whiteboard',price:null,ids:['EL_0016'],cond:'Good'},
- {s:'appl',img:'ac',name:'Air conditioners',price:null,ids:[...R('AC_',1,8),'AC_0012'],cond:'Very good'},
+ {s:'acc',img:'kb',name:'Office keyboards (assorted)',price:null,ids:[...R('KEY_',1,18),'KEY_0021'],cond:'Very good',pk:1},
+ {s:'acc',img:'mouse',lab:['MOU_0003', 'MOU_0010', 'MOU_0014'],name:'Mice (assorted)',price:null,ids:['MOU_0001',...R('MOU_',3,15),'MOU_0019','MOU_0030'],cond:'Good – Very good'},
+ {s:'acc',img:'head',lab:['HE_0002', 'HE_0007', 'HE_0014'],name:'Headphones (assorted)',price:null,ids:[...R('HE_',1,11),'HE_0013','HE_0014','HE_0016','HE_0017'],cond:'Good – Very good'},
+ {s:'furn',img:'d0',name:'Office desk',price:null,ids:['OT_0001'],cond:'Very good',pf:1},
+ {s:'furn',img:'d1',name:'Office desk',price:null,ids:['OT_0007'],cond:'Very good',pf:1},
+ {s:'furn',img:'d2',name:'Office desk',price:null,ids:['OT_0008'],cond:'Very good',pf:1},
+ {s:'furn',img:'d3',name:'Office desk',price:null,ids:['OT_0013'],cond:'Very good',pf:1},
+ {s:'furn',img:'d4',name:'Office desk',price:null,ids:['OT_0014'],cond:'Very good',pf:1},
+ {s:'furn',img:'d5',name:'Office desk',price:null,ids:['OT_0015'],cond:'Very good',pf:1},
+ {s:'furn',img:'d6',name:'Office desk',price:null,ids:['OT_0018'],cond:'Very good',pf:1},
+ {s:'furn',img:'d7',name:'Office desk',price:null,ids:['OT_0021'],cond:'Very good',pf:1},
+ {s:'furn',img:'d8',name:'Office desk',price:null,ids:['OT_0031'],cond:'Good',pf:1},
+ {s:'furn',img:'d9',name:'Office desk',price:null,ids:['OT_0032'],cond:'Good',pf:1},
+ {s:'furn',img:'d10',name:'Office desk',price:null,ids:['OT_0033'],cond:'Very good',pf:1},
+ {s:'furn',img:'d11',name:'Office desk',price:null,ids:['OT_0035'],cond:'Very good',pf:1},
+ {s:'furn',img:'d12',name:'Office desk',price:null,ids:['OT_0042'],cond:'Very good',pf:1},
+ {s:'furn',img:'d13',name:'Office desk',price:null,ids:['HP_0006'],cond:'Very good',pf:1},
+ {s:'furn',img:'table',name:'Table',price:null,ids:['OT_0016'],cond:'Very good',pf:1},
+ {s:'furn',img:'drawer0',name:'Drawer unit',price:null,ids:['OT_0002'],cond:'Very good',pf:1},
+ {s:'furn',img:'drawer1',name:'Drawer unit',price:null,ids:['OT_0003'],cond:'Very good',pf:1},
+ {s:'furn',img:'sofa0',name:'Sofa',price:null,ids:['OT_0005'],cond:'Good',pf:1},
+ {s:'furn',img:'sofa1',name:'Sofa',price:null,ids:['OT_0034'],cond:'Very good',pf:1},
+ {s:'furn',img:'stool',name:'Stool',price:2000,ids:['OT_0004'],cond:'Very good',pf:1},
+ {s:'furn',img:'whiteboard',name:'Whiteboard',price:null,ids:['EL_0016'],cond:'Good',pf:1},
+ {s:'appl',img:'ac',lab:['AC_0001/04–08', 'AC_0001/04–08', 'AC_0001/04–08'],name:'Air conditioners',price:null,ids:[...R('AC_',1,8),'AC_0012'],cond:'Very good'},
  {s:'appl',img:'fridge',name:'Refrigerator',price:null,ids:['OT_0037'],cond:'Very good'},
  {s:'appl',img:'micro',name:'Microwave oven',price:null,ids:['OT_0038'],cond:'Very good'},
  {s:'appl',img:'induction',name:'Induction cooktop',price:null,ids:['OT_0039'],cond:'Very good'},
- {s:'appl',img:'filter',name:'Water filters',price:null,ids:['OT_0011','OT_0036'],cond:'Good – Very good'},
+ {s:'appl',img:'filter',lab:['OT_0011', 'OT_0036', 'OT_0036'],name:'Water filters',price:null,ids:['OT_0011','OT_0036'],cond:'Good – Very good'},
  {s:'appl',img:'printer',name:'Printer',price:null,ids:['OT_0009'],cond:'Very good'},
  {s:'appl',img:'nas',name:'NAS storage unit',price:null,ids:['OT_0028'],cond:'Very good'},
- {s:'appl',img:'lights',name:'Lights',price:null,ids:R('HP_',1,4),cond:'Very good'},
- {s:'studio',img:'studio',n:6,name:'Studio lights, soft boxes & stands',price:null,ids:['EL_0017','EL_0019','EL_0020','OT_0017','OT_0020','OT_0024'],cond:'Very good – Excellent',
-  idl:{EL_0017:'studio light',EL_0019:'camera stand',EL_0020:'soft box',OT_0017:'light panel',OT_0020:'light stand',OT_0024:'soft box'}}
+ {s:'appl',img:'lights',lab:['HP_0001–0004', 'HP_0001–0004', 'HP_0001–0004'],name:'Lights',price:null,ids:R('HP_',1,4),cond:'Very good'},
+ {s:'studio',img:'s1',name:'Studio light',price:null,ids:['EL_0017'],cond:'Very good',pf:1},
+ {s:'studio',img:'s2',name:'Studio camera stand',price:null,ids:['EL_0019'],cond:'Excellent',pf:1},
+ {s:'studio',img:'s3',name:'Soft box',price:null,ids:['EL_0020'],cond:'Excellent',pf:1},
+ {s:'studio',img:'s4',name:'Soft box',price:null,ids:['OT_0024'],cond:'Very good',pf:1},
+ {s:'studio',img:'s5',name:'Studio light stand',price:null,ids:['OT_0020'],cond:'Very good',pf:1},
+ {s:'studio',img:'s6',name:'Light panel',price:null,ids:['OT_0017'],cond:'Very good',pf:1}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
-const gal=(id,label,tag,n=3)=>`<div class="gal">${tag?`<span class="tag">${esc(tag)}</span>`:''}<div class="track" tabindex="0" aria-label="${esc(label)} photos">${Array.from({length:n},(_,k)=>`<img src="${id}-${k+1}.jpg" alt="${esc(label)} photo ${k+1}" loading="lazy">`).join('')}</div><button class="nav p" aria-label="Previous photo">‹</button><button class="nav n" aria-label="Next photo">›</button><div class="dots">${Array.from({length:n},(_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div>`;
+const picsOf=it=>it.pf?FP(it.ids):it.pk?KP(it.ids):Array.from({length:it.n||3},(_,k)=>[it.img+'-'+(k+1)+'.jpg',it.lab?it.lab[k]:(it.ids.length==1?it.ids[0]:'')]);
+const gal=(it,tag)=>{const P=picsOf(it),n=P.length,lab=P.some(p=>p[1]);return `<div class="gal">${tag?`<span class="tag">${esc(tag)}</span>`:''}<div class="track" tabindex="0" aria-label="${esc(it.name)} photos">${P.map((p,k)=>`<img src="${p[0]}" data-l="${esc(p[1])}" alt="${esc(it.name)}${p[1]?' '+esc(p[1]):''} photo ${k+1}" loading="lazy">`).join('')}</div><button class="nav p" aria-label="Previous photo">‹</button><button class="nav n" aria-label="Next photo">›</button>${lab?`<span class="cap">${P[0][1]?'Label '+esc(P[0][1]):''}${n>1?' · 1/'+n:''}</span>`:`<div class="dots">${P.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`}</div>`};
 const chips=it=>`<div class="chips"><span class="chip ok">${it.ids.length} available</span>${it.cond?`<span class="chip">${esc(it.cond)}</span>`:''}${it.used?`<span class="chip">${esc(it.used)}</span>`:''}</div>`;
-const idsBox=it=>`<p class="ids"><b>Tracking ID${it.ids.length>1?'s':''}</b>${it.ids.map(i=>`<code>${i}${it.idl&&it.idl[i]?' · '+esc(it.idl[i]):''}</code>`).join('')}</p>`;
+const idsBox=it=>`<p class="ids"><b>Label${it.ids.length>1?'s':''}</b>${it.ids.map(i=>`<code>${i}${it.idl&&it.idl[i]?' · '+esc(it.idl[i]):''}</code>`).join('')}</p>`;
 const priceHtml=it=>it.range?`<div class="price">NPR 4,000–5,500 <small>per chair</small></div>`:it.price?`<div class="price">${fmt(it.price)}${it.s=='pc'?' <small>PC only</small>':it.s=='mon'?' <small>negotiable</small>':''}</div>`:`<div class="ask">Ask for price</div>`;
 const pTxt=it=>it.range?'NPR 4,000–5,500 each':it.price?fmt(it.price):'price on request';
 const mons=items.filter(i=>i.s=='mon'&&i.price),upss=items.filter(i=>i.s=='ups');
 const monOpts=mons.map((m,i)=>`<option value="${i}">${esc(m.name)}: ${fmt(m.price)}</option>`).join('');
 const upsOpts=upss.map((u,i)=>`<option value="${i}">${esc(u.name)}: ${fmt(u.price)}</option>`).join('');
-const card=(it,k)=>{const pc=it.s=='pc';return `<article class="card"${pc?` data-pc="${k}"`:''}>${gal(it.img,it.name,pc?'PC':'',it.n||3)}<div class="body">
+const card=(it,k)=>{const pc=it.s=='pc';return `<article class="card"${pc?` data-pc="${k}"`:''}>${gal(it,pc?'PC':'')}<div class="body">
  <div class="kind">${esc(it.kind||SECS.find(s=>s[0]==it.s)[1].replace(/s$/,''))}</div><h2>${esc(it.name)}</h2>${priceHtml(it)}
  ${chips(it)}
  ${it.spec?`<ul class="spec">${it.spec.map(s=>`<li><span>${esc(s[0])}</span>${esc(s[1])}</li>`).join('')}</ul>`:''}
@@ -204,7 +226,7 @@ const card=(it,k)=>{const pc=it.s=='pc';return `<article class="card"${pc?` data
   <label>UPS<select class="su"><option value="">No UPS</option>${upsOpts}</select></label>
   <div class="total"><span>Total</span><b class="tot">${fmt(it.price)}</b></div></div>
  <a class="cta order" target="_blank" rel="noopener" href="#">Order on WhatsApp</a>`:
- `<a class="cta order" target="_blank" rel="noopener" href="${wa('Hi, I am interested in the '+it.name+' ('+pTxt(it)+') from the Biiyond office sale. Tracking ID(s): '+it.ids.join(', ')+'. Is it available?')}">${it.price||it.range?'Ask on WhatsApp':'Ask for price on WhatsApp'}</a>`}
+ `<a class="cta order" target="_blank" rel="noopener" href="${wa('Hi, I am interested in the '+it.name+' ('+pTxt(it)+') from the Biiyond office sale. Label(s): '+it.ids.join(', ')+'. Is it available?')}">${it.price||it.range?'Ask on WhatsApp':'Ask for price on WhatsApp'}</a>`}
 </div></article>`};
 document.getElementById('secs').innerHTML=SECS.map(([s,t,sub])=>`<section data-s="${s}"><div class="sect"><h2>${t}</h2><span>${sub}</span></div><div class="grid${s=='pc'?' pcs':''}">${items.map((it,k)=>it.s==s?card(it,k):'').join('')}</div></section>`).join('');
 document.getElementById('filters').innerHTML=`<button data-f="all" aria-pressed="true">All</button>`+SECS.map(([s,t])=>`<button data-f="${s}" aria-pressed="false">${t.split(/[ ,]/)[0]}</button>`).join('');
@@ -216,12 +238,12 @@ const upd=c=>{const p=items[+c.dataset.pc],mi=c.querySelector('.sm').value,ui=c.
  if(mi!==''){const m=mons[+mi];t+=m.price;parts.push(m.name+' ('+fmt(m.price)+')')}
  if(ui!==''){const u=upss[+ui];t+=u.price;parts.push(u.name+' ('+fmt(u.price)+')')}
  c.querySelector('.tot').textContent=fmt(t);
- c.querySelector('.order').href=wa('Hi, I would like to order from the Biiyond office sale:\n- '+parts.join('\n- ')+'\nTotal: '+fmt(t)+'\nPC tracking IDs in this group: '+p.ids.join(', ')+'\nIs it available?')};
+ c.querySelector('.order').href=wa('Hi, I would like to order from the Biiyond office sale:\n- '+parts.join('\n- ')+'\nTotal: '+fmt(t)+'\nPC labels in this group: '+p.ids.join(', ')+'\nIs it available?')};
 document.querySelectorAll('[data-pc]').forEach(c=>{c.querySelectorAll('select').forEach(s=>s.addEventListener('change',()=>upd(c)));upd(c)});
 document.querySelectorAll('.gal').forEach(g=>{const t=g.querySelector('.track'),d=[...g.querySelectorAll('.dots i')];const go=s=>t.scrollBy({left:s*t.clientWidth});
  g.querySelector('.p').addEventListener('click',()=>go(-1));g.querySelector('.n').addEventListener('click',()=>go(1));
  t.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')go(-1);if(e.key=='ArrowRight')go(1)});
- t.addEventListener('scroll',()=>{const i=Math.round(t.scrollLeft/Math.max(1,t.clientWidth));d.forEach((x,j)=>x.classList.toggle('on',j==i))},{passive:true});
+ const cap=g.querySelector('.cap'),ims=[...t.querySelectorAll('img')];t.addEventListener('scroll',()=>{const i=Math.round(t.scrollLeft/Math.max(1,t.clientWidth));d.forEach((x,j)=>x.classList.toggle('on',j==i));if(cap&&ims[i])cap.textContent=(ims[i].dataset.l?'Label '+ims[i].dataset.l:'')+(ims.length>1?' · '+(i+1)+'/'+ims.length:'')},{passive:true});
  t.querySelectorAll('img').forEach(im=>im.addEventListener('click',()=>{const b=document.getElementById('box');document.getElementById('boxImg').src=im.src;document.getElementById('boxImg').alt=im.alt;b.classList.add('on')}))});
 const box=document.getElementById('box');const close=()=>box.classList.remove('on');
 document.getElementById('boxX').addEventListener('click',close);box.addEventListener('click',e=>{if(e.target==box)close()});document.addEventListener('keydown',e=>{if(e.key=='Escape')close()});
