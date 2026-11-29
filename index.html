@@ -122,27 +122,27 @@ footer .cta{background:var(--lime);color:var(--night)}
 const WA='9779860848134';
 const fmt=n=>'NPR '+n.toLocaleString('en-IN');
 const R=(p,a,b)=>{const o=[];for(let i=a;i<=b;i++)o.push(p+String(i).padStart(4,'0'));return o};
-const OLD='Bought ~Nov 2023 · ~3 years used';
+const OLD='Bought Aug 2024 · ~2 yr 3 mo used',OLD23='Bought ~2023 · ~3 years used';
 const SECS=[
  ['pc','PCs','Fixed price'],['mon','Monitors','Negotiable'],['ups','UPS','Fixed price'],['chair','Chairs','NPR 4,000–5,500'],
  ['acc','Keyboards, mice & headsets','Ask for price'],['furn','Furniture','Ask for price'],['appl','Appliances & electronics','Ask for price'],['studio','Studio gear','Ask for price']];
 const items=[
- {s:'pc',img:'pcA',kind:'Desktop PC',name:'Intel i7-13700K + RTX 4070 Super',price:270000,ids:['CO_0006','CO_0008','CO_0011','CO_0015'],cond:'Excellent',used:'Bought Mar 2025 · ~1 yr 8 mo used',ups:'u2000',
+ {s:'pc',img:'pcA',kind:'Desktop PC',name:'Intel i7-13700K + RTX 4070 Super',price:221000,ids:['CO_0006','CO_0008','CO_0011','CO_0015'],cond:'Excellent',used:'Bought Mar 2025 · ~1 yr 8 mo used',ups:'u2000',
   spec:[['CPU','Intel Core i7-13700K (16 cores / 24 threads)'],['Graphics','NVIDIA RTX 4070 Super 12GB'],['Memory','32GB DDR5 6000MHz (2×16GB)'],['Storage','1TB NVMe Gen4 SSD'],['Motherboard','MSI PRO Z690-A WiFi DDR5'],['Cooler','Deepcool AK620 Digital'],['Power','Deepcool 750W 80+ Gold, full modular'],['Case','Deepcool Macube 310 (white)']]},
  {s:'pc',img:'pcB',kind:'Desktop PC',name:'Intel i7-13700K + RTX 5060 Ti 16GB',price:325000,ids:['CO_0007','CO_0010','CO_0013','CO_0019'],cond:'Excellent',used:'Bought Feb 2026 · ~10 months used',
   spec:[['CPU','Intel Core i7-13700K (16 cores / 24 threads)'],['Graphics','NVIDIA RTX 5060 Ti 16GB'],['Memory','32GB DDR5 6000MHz Acer Predator (2×16GB)'],['Storage','1TB NVMe Gen4 SSD'],['Motherboard','NZXT N7 Z790 WiFi (white)'],['Cooler','Deepcool AK500 (white)'],['Power','750W 80+ Bronze, semi-modular'],['Case','NZXT H7 Flow (white)']],
   note:'CO_0019 has a small dent on the side of the case. It works perfectly.'},
- {s:'pc',img:'pc12c',kind:'Desktop PC',name:'Intel i7-12700K + RTX 4070 Super · 2TB',price:235000,ids:['CO_0009'],cond:'Very good',used:OLD,
-  spec:[['CPU','Intel Core i7-12700K (12 cores / 20 threads)'],['Graphics','NVIDIA RTX 4070 Super 12GB'],['Memory','32GB DDR5 4000MT/s (2×16GB)'],['Storage','2TB NVMe (1TB Micron Gen4 + 1TB XOC SP900)'],['Motherboard','ASUS PRIME Z790-V WiFi'],['OS','Windows 11 Pro']]},
- {s:'pc',img:'pc12a',kind:'Desktop PC',name:'Intel i7-12700K + RTX 4070 Super · 32GB',price:225000,ids:['CO_0001','CO_0005'],cond:'Very good',used:OLD,
-  spec:[['CPU','Intel Core i7-12700K (12 cores / 20 threads)'],['Graphics','NVIDIA RTX 4070 Super 12GB'],['Memory','32GB DDR5 4800MHz (2×16GB)'],['Storage','1TB Micron NVMe Gen4 SSD'],['Motherboard','ASUS PRIME Z790-V WiFi'],['OS','Windows 11 Pro']]},
- {s:'pc',img:'pc12b',kind:'Desktop PC',name:'Intel i7-12700K + RTX 4070 Super · 16GB',price:200000,ids:['CO_0003'],cond:'Very good',used:OLD,
-  spec:[['CPU','Intel Core i7-12700K (12 cores / 20 threads)'],['Graphics','NVIDIA RTX 4070 Super 12GB'],['Memory','16GB DDR5 4800MHz (1×16GB, 3 slots free)'],['Storage','1TB Micron NVMe Gen4 SSD'],['Motherboard','ASUS PRIME Z790-V WiFi'],['OS','Windows 11 Pro']]},
- {s:'pc',img:'pc14',kind:'Desktop PC',name:'Intel i7-13700K + RTX 4060',price:160000,ids:['CO_0014'],cond:'Very good',used:OLD,
+ {s:'pc',img:'pc12c',kind:'Desktop PC',name:'Intel i7-12700K + RTX 4070 Super · 2TB',price:186000,ids:['CO_0009'],cond:'Very good',used:OLD,
+  spec:[['CPU','Intel Core i7-12700K (12 cores / 20 threads)'],['Graphics','Gigabyte RTX 4070 Super 12GB'],['Memory','32GB DDR5 4000MT/s (2×16GB)'],['Storage','2TB NVMe (1TB Micron Gen4 + 1TB XOC SP900)'],['Motherboard','ASUS PRIME Z790-V WiFi'],['Cooler','Deepcool AK500'],['Power','NZXT C750W'],['Case','Deepcool Matrexx 50'],['OS','Windows 11 Pro']]},
+ {s:'pc',img:'pc12a',kind:'Desktop PC',name:'Intel i7-12700K + RTX 4070 Super · 32GB',price:171000,ids:['CO_0001','CO_0005'],cond:'Very good',used:OLD,
+  spec:[['CPU','Intel Core i7-12700K (12 cores / 20 threads)'],['Graphics','Gigabyte RTX 4070 Super 12GB'],['Memory','32GB DDR5 4800MHz (2×16GB)'],['Storage','1TB Micron NVMe Gen4 SSD'],['Motherboard','ASUS PRIME Z790-V WiFi'],['Cooler','Deepcool AK500'],['Power','NZXT C750W'],['Case','Deepcool Matrexx 50'],['OS','Windows 11 Pro']]},
+ {s:'pc',img:'pc12b',kind:'Desktop PC',name:'Intel i7-12700K + RTX 4070 Super · 16GB',price:171000,ids:['CO_0003'],cond:'Very good',used:OLD,
+  spec:[['CPU','Intel Core i7-12700K (12 cores / 20 threads)'],['Graphics','Gigabyte RTX 4070 Super 12GB'],['Memory','16GB DDR5 4800MHz (1×16GB, 3 slots free)'],['Storage','1TB Micron NVMe Gen4 SSD'],['Motherboard','ASUS PRIME Z790-V WiFi'],['Cooler','Deepcool AK500'],['Power','NZXT C750W'],['Case','Deepcool Matrexx 50'],['OS','Windows 11 Pro']]},
+ {s:'pc',img:'pc14',kind:'Desktop PC',name:'Intel i7-13700K + RTX 4060',price:160000,ids:['CO_0014'],cond:'Very good',used:OLD23,
   spec:[['CPU','Intel Core i7-13700K (16 cores / 24 threads)'],['Graphics','NVIDIA RTX 4060 8GB'],['Memory','32GB DDR5 4800MHz (2×16GB)'],['Storage','512GB OCPC NVMe SSD'],['Motherboard','MSI PRO Z690-A WiFi'],['OS','Windows 11 Pro']]},
- {s:'pc',img:'pc11',kind:'Desktop PC',name:'Intel i9-11900K + RTX 3080',price:145000,ids:['CO_0012'],cond:'Very good',used:OLD,
+ {s:'pc',img:'pc11',kind:'Desktop PC',name:'Intel i9-11900K + RTX 3080',price:145000,ids:['CO_0012'],cond:'Very good',used:OLD23,
   spec:[['CPU','Intel Core i9-11900K (8 cores / 16 threads)'],['Graphics','NVIDIA RTX 3080 10GB'],['Memory','32GB DDR4 2667MT/s (2×16GB)'],['Storage','1TB OCPC NVMe SSD with heatsink'],['Motherboard','MSI MEG Z590 UNIFY'],['OS','Windows 11 Pro']]},
- {s:'pc',img:'pc17',kind:'Desktop PC',name:'Intel i7-12700K office PC (no graphics card)',price:80000,ids:['CO_0017'],cond:'Very good',used:OLD,
+ {s:'pc',img:'pc17',kind:'Desktop PC',name:'Intel i7-12700K office PC (no graphics card)',price:80000,ids:['CO_0017'],cond:'Very good',used:OLD23,
   spec:[['CPU','Intel Core i7-12700K (12 cores / 20 threads)'],['Graphics','Intel UHD 770 (built-in)'],['Memory','16GB'],['Storage','On request'],['Motherboard','MSI PRO Z690-A WiFi'],['OS','Windows 11 Pro']]},
  {s:'mon',img:'koorui',name:'Koorui 34″ Ultrawide Curved',price:50000,ids:['MO_0008'],used:'Age on request'},
  {s:'mon',img:'bigbyte',name:'Bigbyte 27″ 2K (2560×1440) 165Hz',price:30000,ids:['MO_0007','MO_0009','MO_0010','MO_0011','MO_0012','MO_0014'],used:'Some from Aug 2024'},
